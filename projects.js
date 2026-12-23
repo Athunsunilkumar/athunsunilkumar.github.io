@@ -2,8 +2,7 @@
 //  YOUR PROJECTS — edit this list to update the Projects section.
 //
 //  title    Project name
-//  tags     Any of: "Motion", "Embedded", "PCB", "Reverse engineering",
-//           "Display", "Unity", "3D"  (these drive the filter buttons)
+//  tags     Optional labels for your own reference (not shown on the page)
 //  summary  One or two sentences: what it is and what you did
 //  tools    Short list shown as chips
 //  image    Optional: a picture in the assets folder, e.g. "assets/servo-rig.jpg"

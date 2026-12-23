@@ -2,16 +2,12 @@
   // Drafts are visible only when previewing on this PC, never on the live site.
   const local = ["localhost", "127.0.0.1", ""].includes(location.hostname);
   const projects = (window.PROJECTS || []).filter(p => local || !p.draft);
-
-  const section = document.getElementById("work");
-  const grid = document.getElementById("projects");
-  const filterBar = document.querySelector(".filters");
-  const order = ["Motion", "Embedded", "PCB", "Reverse engineering", "Display", "Unity", "3D"];
+  const list = document.getElementById("projects");
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
   if (!projects.length) {
-    section.hidden = true;
+    document.getElementById("work").hidden = true;
     const navLink = document.querySelector('[data-nav="work"]');
     if (navLink) navLink.hidden = true;
     return;
@@ -20,20 +16,6 @@
     document.querySelector(".draft-note").hidden = false;
   }
 
-  const tags = order.filter(t => projects.some(p => (p.tags || []).includes(t)));
-  ["All", ...tags].forEach((t, i) => {
-    const b = document.createElement("button");
-    b.textContent = t;
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
-    b.addEventListener("click", () => {
-      filterBar.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", "false"));
-      b.setAttribute("aria-selected", "true");
-      render(t);
-    });
-    filterBar.appendChild(b);
-  });
-
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -41,42 +23,24 @@
     return e;
   }
 
-  function placeholder(tag) {
-    const d = el("div", "thumb placeholder");
-    d.dataset.tag = tag || "";
-    d.appendChild(el("span", "mono", tag || "project"));
-    return d;
-  }
+  projects.forEach(p => {
+    const li = document.createElement("li");
+    const item = el(p.link ? "a" : "div", "project");
+    if (p.link) { item.href = p.link; item.target = "_blank"; item.rel = "noopener"; }
 
-  function render(filter) {
-    grid.innerHTML = "";
-    projects
-      .filter(p => filter === "All" || (p.tags || []).includes(filter))
-      .forEach(p => {
-        const card = el(p.link ? "a" : "article", "card");
-        if (p.link) { card.href = p.link; card.target = "_blank"; card.rel = "noopener"; }
+    if (p.image) {
+      const img = el("img");
+      img.src = p.image; img.alt = p.title; img.loading = "lazy";
+      item.appendChild(img);
+    }
+    const head = el("div", "project-head");
+    head.appendChild(el("h3", "", p.title));
+    if (p.draft) head.appendChild(el("span", "badge", "DRAFT"));
+    item.appendChild(head);
+    item.appendChild(el("p", "", p.summary));
+    if (p.tools && p.tools.length) item.appendChild(el("div", "tools", p.tools.join(" · ")));
 
-        if (p.image) {
-          const img = el("img", "thumb");
-          img.src = p.image; img.alt = p.title; img.loading = "lazy";
-          card.appendChild(img);
-        } else {
-          card.appendChild(placeholder((p.tags || [])[0]));
-        }
-
-        const body = el("div", "card-body");
-        const head = el("div", "card-head");
-        head.appendChild(el("h3", "", p.title));
-        if (p.draft) head.appendChild(el("span", "badge", "DRAFT"));
-        body.appendChild(head);
-        body.appendChild(el("p", "", p.summary));
-        const chips = el("ul", "chips");
-        (p.tools || []).forEach(t => chips.appendChild(el("li", "", t)));
-        body.appendChild(chips);
-        card.appendChild(body);
-        grid.appendChild(card);
-      });
-  }
-
-  render("All");
+    li.appendChild(item);
+    list.appendChild(li);
+  });
 })();

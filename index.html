@@ -8,172 +8,72 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="#top">athun<span>.</span></a>
-    <nav>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#work" data-nav="work">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div class="page">
+    <header class="nav">
+      <a class="brand" href="#top">Athun Sunilkumar</a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#work" data-nav="work">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <main id="top">
-    <section class="hero">
-      <svg class="traces" viewBox="0 0 600 400" aria-hidden="true">
-        <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="0,60 180,60 230,110 420,110 470,60 600,60"/>
-          <polyline points="0,140 120,140 170,190 330,190"/>
-          <polyline points="600,170 500,170 450,220 450,330 400,380 0,380"/>
-          <polyline points="60,400 60,300 110,250 260,250 310,300 520,300"/>
-          <polyline points="250,0 250,40 290,80 560,80"/>
-        </g>
-        <g class="vias">
-          <circle cx="330" cy="190" r="7"/><circle cx="520" cy="300" r="7"/>
-          <circle cx="560" cy="80" r="7"/><circle cx="180" cy="60" r="7"/>
-        </g>
-      </svg>
-      <div class="hero-text">
-        <p class="eyebrow">Electronics Engineer · Embedded · Motion control · Automation</p>
-        <h1>Athun Sunilkumar</h1>
-        <p class="lede">I specialise in reverse engineering, motion control and industrial automation. I build embedded systems end to end: the PCB, the firmware, and the protocols that let machines talk to each other.</p>
-        <div class="cta">
-          <a class="btn primary" href="#experience">Experience</a>
-          <a class="btn" href="https://github.com/athunappu" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </section>
+    <main id="top">
+      <section class="intro">
+        <h1>Electronics Engineer</h1>
+        <p>I specialise in reverse engineering, motion control and industrial automation, building embedded systems from PCB design through firmware to the protocols that connect machines.</p>
+        <p class="links"><a href="https://github.com/athunappu" target="_blank" rel="noopener">GitHub</a></p>
+      </section>
 
-    <section class="facts" aria-label="At a glance">
-      <div><span class="mono">Now</span><strong>Electronics &amp; R&amp;D Head</strong></div>
-      <div><span class="mono">In industry since</span><strong>2021</strong></div>
-      <div><span class="mono">Protocols</span><strong>CAN · RS485 · Modbus</strong></div>
-      <div><span class="mono">Platforms</span><strong>STM32 · ESP32 · Teensy</strong></div>
-    </section>
+      <section id="experience">
+        <h2>Experience</h2>
+        <ul class="rows">
+          <li><div><strong>Electronics Department &amp; R&amp;D Head</strong><span>Lazulite Technology Services, Dubai</span></div><time>2024 – Present</time></li>
+          <li><div><strong>Senior Electronics Engineer</strong><span>Lazulite Technology Services, Dubai</span></div><time>2021 – 2024</time></li>
+          <li><div><strong>Electronics Engineer, R&amp;D</strong><span>ERAM Scientific Solutions, Thiruvananthapuram</span></div><time>2021</time></li>
+          <li><div><strong>Associate Production Engineer</strong><span>ERAM Scientific Solutions, Thiruvananthapuram</span></div><time>2021</time></li>
+        </ul>
+      </section>
 
-    <section id="experience" class="section">
-      <h2>Experience</h2>
-      <ol class="timeline">
-        <li>
-          <div class="when mono">Feb 2024 – Present</div>
-          <div class="what">
-            <h3>Electronics Department &amp; R&amp;D Head</h3>
-            <p class="org">Lazulite Technology Services · Dubai, UAE</p>
-            <ul>
-              <li>Develop custom firmware and libraries for microcontrollers that make complex hardware simple to use.</li>
-              <li>Lead and mentor engineering teams building reusable software libraries and scalable hardware.</li>
-              <li>Introduced research methods that streamlined the production process.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <div class="when mono">Oct 2021 – Feb 2024</div>
-          <div class="what">
-            <h3>Senior Electronics Engineer</h3>
-            <p class="org">Lazulite Technology Services · Dubai, UAE</p>
-            <ul>
-              <li>Designed and built embedded electronic systems with integrated firmware.</li>
-              <li>Developed and debugged hardware–software interfaces, including sensor integration and communication protocols.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <div class="when mono">Jun 2021 – Sep 2021</div>
-          <div class="what">
-            <h3>Electronics Engineer, R&amp;D</h3>
-            <p class="org">ERAM Scientific Solutions · Thiruvananthapuram, India</p>
-          </div>
-        </li>
-        <li>
-          <div class="when mono">Jan 2021 – Jun 2021</div>
-          <div class="what">
-            <h3>Associate Production Engineer</h3>
-            <p class="org">ERAM Scientific Solutions · Thiruvananthapuram, India</p>
-          </div>
-        </li>
-        <li>
-          <div class="when mono">Freelance</div>
-          <div class="what">
-            <h3>Solar &amp; Electrical Technician</h3>
-            <ul><li>Installed solar panels and inverters for residential projects.</li></ul>
-          </div>
-        </li>
-      </ol>
-    </section>
+      <section id="expertise">
+        <h2>Expertise</h2>
+        <dl class="expertise">
+          <dt>Reverse engineering</dt><dd>Protocol decoding, firmware and circuit analysis</dd>
+          <dt>Motion control</dt><dd>Servo and stepper tuning, homing, industrial drive integration</dd>
+          <dt>Protocols</dt><dd>CAN / CANopen, Modbus, RS485, UART, SPI, I²C</dd>
+          <dt>Embedded</dt><dd>C/C++ firmware and libraries for STM32, ESP32, Teensy, Arduino</dd>
+          <dt>Design</dt><dd>Altium Designer, SolidWorks</dd>
+          <dt>Display systems</dt><dd>Resolume Arena, NovaLCT, LED Player</dd>
+        </dl>
+      </section>
 
-    <section id="skills" class="section">
-      <h2>What I do</h2>
-      <div class="skills">
-        <div class="skill">
-          <h3>Reverse engineering</h3>
-          <p>Decoding and sniffing protocols, analysing firmware, and tracing circuits on existing hardware.</p>
-          <ul><li>CAN</li><li>UART</li><li>RS485</li><li>Circuit analysis</li></ul>
-        </div>
-        <div class="skill">
-          <h3>Motion control &amp; automation</h3>
-          <p>Servo and stepper control and tuning, motion algorithms and homing, and industrial drive integration.</p>
-          <ul><li>Delta</li><li>JustMotion</li><li>Hanpose</li><li>Automation design</li></ul>
-        </div>
-        <div class="skill">
-          <h3>Communication &amp; protocols</h3>
-          <p>Implementing and analysing the buses that connect drives, sensors and controllers.</p>
-          <ul><li>CAN / CANopen</li><li>Modbus</li><li>RS485</li><li>UART · SPI · I²C</li></ul>
-        </div>
-        <div class="skill">
-          <h3>Embedded &amp; firmware</h3>
-          <p>Firmware in C/C++ and reusable libraries for a range of microcontroller platforms.</p>
-          <ul><li>STM32</li><li>ESP32</li><li>Teensy</li><li>Arduino</li></ul>
-        </div>
-        <div class="skill">
-          <h3>PCB &amp; mechanical</h3>
-          <p>Circuit and PCB design, and 3D modelling of the parts and enclosures around it.</p>
-          <ul><li>Altium Designer</li><li>SolidWorks</li></ul>
-        </div>
-        <div class="skill">
-          <h3>Display &amp; show control</h3>
-          <p>LED display mapping, and content mapping and motion control for live installations.</p>
-          <ul><li>Resolume Arena</li><li>NovaLCT</li><li>LED Player</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="section">
-      <div class="section-head">
+      <section id="work">
         <h2>Projects</h2>
-        <div class="filters" role="tablist" aria-label="Filter projects"></div>
-      </div>
-      <p class="draft-note" hidden>Draft cards are only shown on your own PC. They stay hidden on the live site until you remove <code>draft: true</code> in <code>projects.js</code>.</p>
-      <div class="grid" id="projects"></div>
-    </section>
+        <p class="draft-note" hidden>Draft projects are visible only on this PC, not on the live site. Remove <code>draft: true</code> in <code>projects.js</code> to publish one.</p>
+        <ul class="projects" id="projects"></ul>
+      </section>
 
-    <section class="section split">
-      <div>
+      <section id="education">
         <h2>Education</h2>
-        <p class="edu"><strong>B.Tech, Electronics &amp; Communication Engineering</strong><br>VKCET · 2016 – 2020</p>
-      </div>
-      <div>
-        <h2>Languages</h2>
-        <p class="edu">English · Hindi · Malayalam</p>
-      </div>
-    </section>
+        <ul class="rows">
+          <li><div><strong>B.Tech, Electronics &amp; Communication Engineering</strong><span>VKCET</span></div><time>2016 – 2020</time></li>
+        </ul>
+      </section>
 
-    <section id="contact" class="section contact">
-      <h2>Get in touch</h2>
-      <p>Working on motion control, automation or embedded hardware? I'd be glad to hear about it.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/athunappu" target="_blank" rel="noopener">github.com/athunappu</a>
-        <!-- Add more links here, e.g.:
-        <a class="btn" href="mailto:YOUR-EMAIL">Email</a>
-        <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">LinkedIn</a>
-        -->
-      </div>
-    </section>
-  </main>
+      <section id="contact">
+        <h2>Contact</h2>
+        <p class="links">
+          <a href="https://github.com/athunappu" target="_blank" rel="noopener">github.com/athunappu</a>
+          <!-- Add more links here, e.g.:
+          <a href="mailto:YOUR-EMAIL">Email</a>
+          <a href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">LinkedIn</a>
+          -->
+        </p>
+      </section>
+    </main>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> Athun Sunilkumar</span>
-    <span class="mono">hosted on GitHub Pages</span>
-  </footer>
+    <footer class="footer">© <span id="year"></span> Athun Sunilkumar</footer>
+  </div>
 
   <script src="projects.js"></script>
   <script src="main.js"></script>
