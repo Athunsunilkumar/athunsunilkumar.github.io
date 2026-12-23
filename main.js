@@ -1,8 +1,24 @@
 (function () {
-  const projects = window.PROJECTS || [];
+  // Drafts are visible only when previewing on this PC, never on the live site.
+  const local = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  const projects = (window.PROJECTS || []).filter(p => local || !p.draft);
+
+  const section = document.getElementById("work");
   const grid = document.getElementById("projects");
   const filterBar = document.querySelector(".filters");
-  const order = ["PCB", "Embedded", "Unity", "3D"];
+  const order = ["Motion", "Embedded", "PCB", "Reverse engineering", "Display", "Unity", "3D"];
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  if (!projects.length) {
+    section.hidden = true;
+    const navLink = document.querySelector('[data-nav="work"]');
+    if (navLink) navLink.hidden = true;
+    return;
+  }
+  if (local && projects.some(p => p.draft)) {
+    document.querySelector(".draft-note").hidden = false;
+  }
 
   const tags = order.filter(t => projects.some(p => (p.tags || []).includes(t)));
   ["All", ...tags].forEach((t, i) => {
@@ -63,5 +79,4 @@
   }
 
   render("All");
-  document.getElementById("year").textContent = new Date().getFullYear();
 })();
