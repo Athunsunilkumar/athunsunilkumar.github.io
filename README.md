@@ -11,6 +11,8 @@ My portfolio site, live at **https://athunsunilkumar.github.io**. It's plain HTM
 | Text (intro, skills, about) | `index.html` |
 | Colours and layout | `style.css` |
 
+If you change `style.css`, `main.js` or `projects.js`, also raise the `?v=` number where `index.html` loads them (for example `?v=3` → `?v=4`). That makes browsers fetch the new file instead of an old saved copy.
+
 Then publish:
 
 ```powershell
