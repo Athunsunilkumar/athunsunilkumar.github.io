@@ -39,9 +39,12 @@
   } else {
     if (local && projects.some(p => p.draft)) document.querySelector(".draft-note").hidden = false;
     projects.forEach((p, i) => {
-      const card = el(p.link ? "a" : "article", "project reveal");
+      const hasParts = Array.isArray(p.parts) && p.parts.length > 0;
+      // A card with sub-parts can't itself be one big link (links can't contain links).
+      const wholeLink = p.link && !hasParts;
+      const card = el(wholeLink ? "a" : "article", "project reveal" + (hasParts ? " project-wide" : ""));
       card.style.setProperty("--d", (i % 3) * 0.08 + "s");
-      if (p.link) { card.href = p.link; card.target = "_blank"; card.rel = "noopener"; }
+      if (wholeLink) { card.href = p.link; card.target = "_blank"; card.rel = "noopener"; }
       if (p.image) {
         const img = el("img"); img.src = p.image; img.alt = p.title; img.loading = "lazy";
         card.appendChild(img);
@@ -49,10 +52,30 @@
       const top = el("div", "project-top");
       top.appendChild(p.stat ? el("span", "project-stat", p.stat) : el("span"));
       if (p.draft) top.appendChild(el("span", "badge", "DRAFT"));
-      else if (p.link) { const a = el("span", "project-arrow"); a.innerHTML = arrow; top.appendChild(a); }
+      else if (wholeLink) { const a = el("span", "project-arrow"); a.innerHTML = arrow; top.appendChild(a); }
+      else if (p.link) {
+        const a = el("a", "project-link");
+        a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+        a.innerHTML = 'View on GitHub <span class="project-arrow">' + arrow + "</span>";
+        top.appendChild(a);
+      }
       card.appendChild(top);
       card.appendChild(el("h3", "", p.title));
       card.appendChild(el("p", "", p.summary));
+      if (hasParts) {
+        const grid = el("div", "parts");
+        p.parts.forEach(part => {
+          const item = el(part.link ? "a" : "div", "part");
+          if (part.link) { item.href = part.link; item.target = "_blank"; item.rel = "noopener"; }
+          const head = el("div", "part-head");
+          head.appendChild(el("strong", "", part.name));
+          if (part.stat) head.appendChild(el("span", "mono", part.stat));
+          item.appendChild(head);
+          if (part.text) item.appendChild(el("p", "", part.text));
+          grid.appendChild(item);
+        });
+        card.appendChild(grid);
+      }
       const tags = el("ul", "tags");
       (p.tools || []).forEach(t => tags.appendChild(el("li", "", t)));
       card.appendChild(tags);
