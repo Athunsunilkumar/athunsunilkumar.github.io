@@ -24,5 +24,15 @@ window.PROJECTS = [
       { name: "SOLIDWORKS", text: "Models, dimensions, equations, sketches and drawings", stat: "32 tools", link: "https://github.com/athunsunilkumar/MCP/tree/main/solidworks-mcp" },
       { name: "Arduino", text: "Write, compile, upload and monitor sketches", stat: "22 tools", link: "https://github.com/athunsunilkumar/MCP/tree/main/arduino-mcp" }
     ]
+  },
+  {
+    title: "Arduino Libraries",
+    summary: "Arduino libraries for motion control and industrial hardware, built for ESP32.",
+    stat: "ESP32",
+    tools: ["C++", "ESP32", "RS485", "Modbus ASCII"],
+    link: "https://github.com/athunsunilkumar/Arduino-Libraries",
+    parts: [
+      { name: "delta_asda", text: "Delta ASDA-A2 servo drive control over RS485: position moves, read-back and sensor homing. Precompiled, licence key required.", stat: "Servo", link: "https://github.com/athunsunilkumar/Arduino-Libraries/tree/main/delta_asda" }
+    ]
   }
 ];
