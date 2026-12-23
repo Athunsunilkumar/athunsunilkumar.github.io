@@ -5,65 +5,203 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Athun Sunilkumar — Electronics Engineer</title>
   <meta name="description" content="Athun Sunilkumar, electronics engineer: reverse engineering, motion control, industrial automation, embedded firmware and PCB design.">
+  <meta name="theme-color" content="#0b0d0c">
+  <script>
+    // Apply the saved theme before first paint, so the page never flashes the wrong colours.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="nav">
-      <a class="brand" href="#top">Athun Sunilkumar</a>
-      <nav>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Back to top"><span class="brand-mark">AS</span><span class="brand-name">Athun Sunilkumar</span></a>
+      <nav aria-label="Sections">
         <a href="#expertise">Expertise</a>
-        <a href="#work" data-nav="work">Projects</a>
+        <a href="#work" data-nav="work">Work</a>
         <a href="#contact">Contact</a>
       </nav>
-    </header>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
 
-    <main id="top">
-      <section class="intro">
-        <h1>Electronics Engineer</h1>
-        <p>I specialise in reverse engineering, motion control and industrial automation, building embedded systems from PCB design through firmware to the protocols that connect machines.</p>
-        <p class="links"><a href="https://github.com/athunsunilkumar" target="_blank" rel="noopener">GitHub</a></p>
-      </section>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="pulse-dot"></span>Electronics Engineer</p>
+        <h1 class="reveal" style="--d:.08s">Athun<br>Sunilkumar</h1>
+        <p class="tagline reveal" style="--d:.16s">I build <span class="rotator" aria-live="polite"><span class="rotator-text">embedded systems</span><span class="caret"></span></span></p>
+        <p class="lede reveal" style="--d:.24s">Specialising in reverse engineering, motion control and industrial automation: from the PCB, through the firmware, to the protocols that make machines talk.</p>
+        <div class="cta reveal" style="--d:.32s">
+          <a class="btn primary" href="#work">View my work <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://github.com/athunsunilkumar" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
 
-      <section id="expertise">
-        <h2>Expertise</h2>
-        <dl class="expertise">
-          <dt>Reverse engineering</dt><dd>Protocol decoding, firmware and circuit analysis</dd>
-          <dt>Motion control</dt><dd>Servo and stepper tuning, homing, industrial drive integration</dd>
-          <dt>Protocols</dt><dd>CAN / CANopen, Modbus, RS485, UART, SPI, I²C</dd>
-          <dt>Embedded</dt><dd>C/C++ firmware and libraries for STM32, ESP32, Teensy, Arduino</dd>
-          <dt>Design</dt><dd>Altium Designer, SolidWorks</dd>
-          <dt>Display systems</dt><dd>Resolume Arena, NovaLCT, LED Player</dd>
-        </dl>
-      </section>
+      <div class="hero-art reveal" style="--d:.2s" aria-hidden="true">
+        <svg class="board" viewBox="0 0 500 500">
+          <g class="traces">
+            <path d="M300 222 H360 L390 192 H470"/>
+            <path d="M300 250 H420 L450 280 V380"/>
+            <path d="M300 278 H340 L380 318 V450"/>
+            <path d="M228 200 V140 L198 110 V30"/>
+            <path d="M272 200 V120 L312 80 H430"/>
+            <path d="M200 236 H120 L90 206 H30"/>
+            <path d="M200 266 H140 L110 296 V420"/>
+            <path d="M250 300 V380 L290 420 V470"/>
+          </g>
+          <g class="signals">
+            <path d="M300 222 H360 L390 192 H470" pathLength="100"/>
+            <path d="M300 250 H420 L450 280 V380" pathLength="100"/>
+            <path d="M300 278 H340 L380 318 V450" pathLength="100"/>
+            <path d="M228 200 V140 L198 110 V30" pathLength="100"/>
+            <path d="M272 200 V120 L312 80 H430" pathLength="100"/>
+            <path d="M200 236 H120 L90 206 H30" pathLength="100"/>
+            <path d="M200 266 H140 L110 296 V420" pathLength="100"/>
+            <path d="M250 300 V380 L290 420 V470" pathLength="100"/>
+          </g>
+          <g class="vias">
+            <circle cx="470" cy="192" r="7"/><circle cx="450" cy="380" r="7"/><circle cx="380" cy="450" r="7"/>
+            <circle cx="198" cy="30" r="7"/><circle cx="430" cy="80" r="7"/><circle cx="30" cy="206" r="7"/>
+            <circle cx="110" cy="420" r="7"/><circle cx="290" cy="470" r="7"/>
+          </g>
+          <g class="chip">
+            <rect class="chip-body" x="200" y="200" width="100" height="100" rx="6"/>
+            <g class="pins">
+              <rect x="214" y="190" width="6" height="10"/><rect x="228" y="190" width="6" height="10"/><rect x="242" y="190" width="6" height="10"/><rect x="256" y="190" width="6" height="10"/><rect x="270" y="190" width="6" height="10"/><rect x="284" y="190" width="6" height="10"/>
+              <rect x="214" y="300" width="6" height="10"/><rect x="228" y="300" width="6" height="10"/><rect x="242" y="300" width="6" height="10"/><rect x="256" y="300" width="6" height="10"/><rect x="270" y="300" width="6" height="10"/><rect x="284" y="300" width="6" height="10"/>
+              <rect x="190" y="214" width="10" height="6"/><rect x="190" y="228" width="10" height="6"/><rect x="190" y="242" width="10" height="6"/><rect x="190" y="256" width="10" height="6"/><rect x="190" y="270" width="10" height="6"/><rect x="190" y="284" width="10" height="6"/>
+              <rect x="300" y="214" width="10" height="6"/><rect x="300" y="228" width="10" height="6"/><rect x="300" y="242" width="10" height="6"/><rect x="300" y="256" width="10" height="6"/><rect x="300" y="270" width="10" height="6"/><rect x="300" y="284" width="10" height="6"/>
+            </g>
+            <circle class="chip-dot" cx="214" cy="214" r="3.5"/>
+            <text x="250" y="256" text-anchor="middle">AS-01</text>
+          </g>
+        </svg>
+      </div>
 
-      <section id="work">
-        <h2>Projects</h2>
-        <p class="draft-note" hidden>Draft projects are visible only on this PC, not on the live site. Remove <code>draft: true</code> in <code>projects.js</code> to publish one.</p>
-        <ul class="projects" id="projects"></ul>
-      </section>
+      <a class="scroll-hint" href="#expertise" aria-label="Scroll to expertise"><span></span></a>
+    </section>
 
-      <section id="education">
-        <h2>Education</h2>
-        <ul class="rows">
-          <li><div><strong>B.Tech, Electronics &amp; Communication Engineering</strong><span>VKCET</span></div><time>2016 – 2020</time></li>
+    <!-- TECH MARQUEE -->
+    <div class="marquee" aria-label="Technologies I work with">
+      <div class="marquee-track">
+        <ul>
+          <li>STM32</li><li>ESP32</li><li>Teensy</li><li>Arduino</li><li>CAN / CANopen</li><li>Modbus</li><li>RS485</li><li>UART · SPI · I²C</li><li>Altium Designer</li><li>SolidWorks</li><li>Resolume Arena</li><li>NovaLCT</li><li>C / C++</li><li>Python</li>
         </ul>
-      </section>
+        <ul aria-hidden="true">
+          <li>STM32</li><li>ESP32</li><li>Teensy</li><li>Arduino</li><li>CAN / CANopen</li><li>Modbus</li><li>RS485</li><li>UART · SPI · I²C</li><li>Altium Designer</li><li>SolidWorks</li><li>Resolume Arena</li><li>NovaLCT</li><li>C / C++</li><li>Python</li>
+        </ul>
+      </div>
+    </div>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <p class="links">
-          <a href="https://github.com/athunsunilkumar" target="_blank" rel="noopener">github.com/athunsunilkumar</a>
+    <!-- EXPERTISE -->
+    <section id="expertise" class="section">
+      <header class="section-head reveal">
+        <p class="kicker">01 — Expertise</p>
+        <h2>What I do</h2>
+      </header>
+      <div class="cards">
+        <article class="card reveal" style="--d:0s">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8M8.5 11h5M11 8.5v5"/></svg>
+          <h3>Reverse engineering</h3>
+          <p>Decoding and sniffing protocols, analysing firmware, and tracing circuits on existing hardware.</p>
+          <ul class="tags"><li>CAN</li><li>UART</li><li>RS485</li><li>Circuit analysis</li></ul>
+        </article>
+        <article class="card reveal" style="--d:.06s">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+          <h3>Motion control &amp; automation</h3>
+          <p>Servo and stepper control and tuning, motion algorithms and homing, and industrial drive integration.</p>
+          <ul class="tags"><li>Delta</li><li>JustMotion</li><li>Hanpose</li><li>Automation design</li></ul>
+        </article>
+        <article class="card reveal" style="--d:.12s">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13M13 4l3 3-3 3M21 17H8M11 14l-3 3 3 3"/></svg>
+          <h3>Communication &amp; protocols</h3>
+          <p>Implementing and analysing the buses that connect drives, sensors and controllers.</p>
+          <ul class="tags"><li>CAN / CANopen</li><li>Modbus</li><li>RS485</li><li>UART · SPI · I²C</li></ul>
+        </article>
+        <article class="card reveal" style="--d:0s">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></svg>
+          <h3>Embedded &amp; firmware</h3>
+          <p>Firmware in C/C++ and reusable libraries that make complex hardware simple to use.</p>
+          <ul class="tags"><li>STM32</li><li>ESP32</li><li>Teensy</li><li>Arduino</li></ul>
+        </article>
+        <article class="card reveal" style="--d:.06s">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h4l3 3h3M7 16h3l2-2h5"/><circle cx="7" cy="8" r="1"/><circle cx="7" cy="16" r="1"/></svg>
+          <h3>PCB &amp; mechanical</h3>
+          <p>Circuit and PCB design, and 3D modelling of the parts and enclosures around it.</p>
+          <ul class="tags"><li>Altium Designer</li><li>SolidWorks</li></ul>
+        </article>
+        <article class="card reveal" style="--d:.12s">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4M6.5 8h3v3h-3zM11 8h3v3h-3zM15.5 8h2.5v3h-2.5z"/></svg>
+          <h3>Display &amp; show control</h3>
+          <p>LED display mapping, and content mapping and motion control for live installations.</p>
+          <ul class="tags"><li>Resolume Arena</li><li>NovaLCT</li><li>LED Player</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <header class="section-head reveal">
+        <p class="kicker">02 — Work</p>
+        <h2>Open-source projects</h2>
+        <p class="section-sub">Tools that let AI assistants such as Claude work directly with engineering software, through the Model Context Protocol (MCP).</p>
+      </header>
+      <p class="draft-note" hidden>Draft projects are shown only on this PC. Remove <code>draft: true</code> in <code>projects.js</code> to publish one.</p>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section section-tight">
+      <header class="section-head reveal">
+        <p class="kicker">03 — Education</p>
+      </header>
+      <div class="edu reveal">
+        <div>
+          <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+          <p>VKCET</p>
+        </div>
+        <span class="mono">2016 – 2020</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="contact-box reveal">
+        <p class="kicker">04 — Contact</p>
+        <h2>Let's build something.</h2>
+        <p>Working on embedded hardware, motion control or automation? I'd be glad to hear about it.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/athunsunilkumar" target="_blank" rel="noopener">github.com/athunsunilkumar <span aria-hidden="true">↗</span></a>
           <!-- Add more links here, e.g.:
-          <a href="mailto:YOUR-EMAIL">Email</a>
-          <a href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="mailto:YOUR-EMAIL">Email</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">LinkedIn</a>
           -->
-        </p>
-      </section>
-    </main>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">© <span id="year"></span> Athun Sunilkumar</footer>
-  </div>
+  <footer class="footer">
+    <span>© <span id="year"></span> Athun Sunilkumar</span>
+    <a href="#top" class="mono">back to top ↑</a>
+  </footer>
 
   <script src="projects.js"></script>
   <script src="main.js"></script>
