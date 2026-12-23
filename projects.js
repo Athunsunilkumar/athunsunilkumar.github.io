@@ -32,7 +32,7 @@ window.PROJECTS = [
     tools: ["C++", "ESP32", "RS485", "Modbus ASCII"],
     link: "https://github.com/athunsunilkumar/Arduino-Libraries",
     parts: [
-      { name: "delta_asda", text: "Delta ASDA-A2 servo drive control over RS485: position moves, read-back and sensor homing. Precompiled, licence key required.", stat: "Servo", link: "https://github.com/athunsunilkumar/Arduino-Libraries/tree/main/delta_asda" }
+      { name: "delta_asda", text: "Delta ASDA-A2 servo drive control over RS485: position moves, read-back and sensor homing.", stat: "Servo", link: "https://github.com/athunsunilkumar/Arduino-Libraries/tree/main/delta_asda" }
     ]
   }
 ];
