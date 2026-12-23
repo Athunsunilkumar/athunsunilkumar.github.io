@@ -1,6 +1,6 @@
-# athunappu.github.io
+# athunsunilkumar.github.io
 
-My portfolio site, live at **https://athunappu.github.io**. It's plain HTML and CSS, hosted free on GitHub Pages.
+My portfolio site, live at **https://athunsunilkumar.github.io**. It's plain HTML and CSS, hosted free on GitHub Pages.
 
 ## Updating it
 
