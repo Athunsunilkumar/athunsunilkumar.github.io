@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Athun Sunilkumar — Electronics, PCB &amp; Interactive</title>
+  <meta name="description" content="Portfolio of Athun Sunilkumar: PCB design, embedded firmware, Unity and 3D work.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">athun<span>.</span></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="traces" viewBox="0 0 600 400" aria-hidden="true">
+        <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="0,60 180,60 230,110 420,110 470,60 600,60"/>
+          <polyline points="0,140 120,140 170,190 330,190"/>
+          <polyline points="600,170 500,170 450,220 450,330 400,380 0,380"/>
+          <polyline points="60,400 60,300 110,250 260,250 310,300 520,300"/>
+          <polyline points="250,0 250,40 290,80 560,80"/>
+        </g>
+        <g class="vias">
+          <circle cx="330" cy="190" r="7"/><circle cx="520" cy="300" r="7"/>
+          <circle cx="560" cy="80" r="7"/><circle cx="180" cy="60" r="7"/>
+        </g>
+      </svg>
+      <div class="hero-text">
+        <p class="eyebrow">Electronics · PCB design · Embedded · Unity</p>
+        <h1>Athun Sunilkumar</h1>
+        <p class="lede">I design circuit boards and the firmware and interactive software that run on them, from the schematic to a working product.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn" href="https://github.com/athunappu" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <div class="filters" role="tablist" aria-label="Filter projects"></div>
+      </div>
+      <div class="grid" id="projects"></div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div class="skill">
+          <h3>PCB design</h3>
+          <p>Schematic capture, layout and routing, design rules, Gerbers and BOMs for manufacturing.</p>
+          <ul><li>Altium Designer</li><li>DRC / ERC</li><li>DMX512 &amp; RS-485</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Embedded</h3>
+          <p>Microcontroller firmware, serial protocols and bringing up new hardware on the bench.</p>
+          <ul><li>Arduino / C++</li><li>UART, I²C, SPI</li><li>Bench testing</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Interactive</h3>
+          <p>Real-time 3D and interactive applications, often talking to physical hardware.</p>
+          <ul><li>Unity / C#</li><li>Hardware I/O</li></ul>
+        </div>
+        <div class="skill">
+          <h3>3D &amp; mechanical</h3>
+          <p>Enclosures, parts and visualisations for the products I build.</p>
+          <ul><li>SolidWorks</li><li>Blender</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>About</h2>
+      <p>I'm an electronics engineer. I like owning a project end to end: drawing the schematic, laying out a clean board, writing the firmware and building the software people use to control it.</p>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Get in touch</h2>
+      <p>Interested in working together? Find me on GitHub.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/athunappu" target="_blank" rel="noopener">github.com/athunappu</a>
+        <!-- Add more links here, e.g.:
+        <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">LinkedIn</a>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Athun Sunilkumar</span>
+    <span class="mono">hosted on GitHub Pages</span>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
