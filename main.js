@@ -2,6 +2,28 @@
   const root = document.documentElement;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ── Always open at the top ──
+     Don't let the browser restore an old scroll position or jump to a
+     #section left in the address, and keep section links out of the address. */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  toTop();
+  addEventListener("load", toTop);
+  addEventListener("pageshow", e => { if (e.persisted) toTop(); });
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href").slice(1);
+    const target = id === "top" ? null : document.getElementById(id);
+    if (id !== "top" && !target) return;
+    e.preventDefault();
+    const behavior = reduceMotion ? "auto" : "smooth";
+    if (target) target.scrollIntoView({ behavior, block: "start" });
+    else window.scrollTo({ top: 0, behavior });
+  });
+
   /* ── Theme toggle ── */
   const toggle = document.querySelector(".theme-toggle");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
