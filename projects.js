@@ -27,12 +27,13 @@ window.PROJECTS = [
   },
   {
     title: "Arduino Libraries",
-    summary: "Arduino libraries for motion control and industrial hardware, built for ESP32.",
-    stat: "ESP32",
-    tools: ["C++", "ESP32", "RS485", "Modbus ASCII"],
+    summary: "Arduino libraries for motion control and industrial hardware, built for ESP32 and Teensy.",
+    stat: "2 libraries",
+    tools: ["C++", "ESP32", "Teensy 4.x", "RS485", "Modbus ASCII", "CANopen"],
     link: "https://github.com/athunsunilkumar/Arduino-Libraries",
     parts: [
-      { name: "delta_asda", text: "Delta ASDA-A2 servo drive control over RS485: position moves, read-back and sensor homing.", stat: "Servo", link: "https://github.com/athunsunilkumar/Arduino-Libraries/tree/main/delta_asda" }
+      { name: "delta_asda", text: "Delta ASDA-A2 servo drive control over RS485: position moves, read-back and sensor homing.", stat: "RS485", link: "https://github.com/athunsunilkumar/Arduino-Libraries/tree/main/delta_asda" },
+      { name: "delta_asda_can", text: "Delta ASDA servo drive control over CANopen: sensor homing, speed and acceleration profiles, absolute position moves.", stat: "CAN", link: "https://github.com/athunsunilkumar/Arduino-Libraries/tree/main/delta_asda_can" }
     ]
   }
 ];
