@@ -43,7 +43,7 @@
 
   /* ── Projects ── */
   const local = ["localhost", "127.0.0.1", ""].includes(location.hostname);
-  const projects = (window.PROJECTS || []).filter(p => local || !p.draft);
+  const projects = (window.PROJECTS || []).filter(p => !p.hidden && (local || !p.draft));
   const list = document.getElementById("projects");
   const arrow = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 

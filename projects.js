@@ -8,12 +8,14 @@
 //  image    Optional: a picture in the assets folder, e.g. "assets/servo-rig.jpg"
 //  link     Optional: a repo or video URL
 //  draft    true = only shown on your own PC, hidden on the live site.
+//  hidden   true = not shown anywhere (kept here so it's easy to bring back).
 //
 //  Only share work you're allowed to show publicly.
 // ─────────────────────────────────────────────────────────────
 window.PROJECTS = [
   {
     title: "MCP",
+    hidden: true,   // not shown on the site; delete this line to show it again
     summary: "Model Context Protocol servers that let Claude work directly inside the engineering software on a Windows PC: PCB design, 3D CAD and microcontroller firmware.",
     stat: "3 servers · 98 tools",
     tools: ["Python", "MCP", "DelphiScript", "COM API", "arduino-cli"],
